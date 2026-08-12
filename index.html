@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genos — Simulador de Promoções</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: Inter, Arial, sans-serif;
+        background: #000000;
+        color: #ff9900;
+    }
+
+    header {
+        background: #2c2c2c;
+        border-bottom: 2px solid #ff9900;
+        padding: 18px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-size: 22px;
+        font-weight: 800;
+        color: #ff9900;
+    }
+
+    .logo span {
+        color: #ff9900;
+    }
+
+    .header-info {
+        color: #ff9900;
+        font-size: 14px;
+    }
+
+    main {
+        max-width: 1400px;
+        margin: 30px auto;
+        padding: 0 25px;
+    }
+
+    .page-title {
+        margin-bottom: 25px;
+    }
+
+    .page-title h1 {
+        font-size: 30px;
+        margin-bottom: 7px;
+    }
+
+    .page-title p {
+        color: #ff9900;
+    }
+
+    .layout {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        gap: 25px;
+    }
+
+    .card {
+        background: rgb(46, 46, 46);
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 2px 10px rgba(0,0,0,.05);
+        border: 2px solid #ff9100;
+    }
+
+    .card h2 {
+        font-size: 17px;
+        margin-bottom: 18px;
+    }
+
+    .section {
+        margin-bottom: 25px;
+    }
+
+    label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 7px;
+        color: #ff9900;
+    }
+
+    select,
+    input {
+        width: 100%;
+        padding: 11px 12px;
+        border: 1px solid #ff9900;
+        border-radius: 8px;
+        font-size: 14px;
+        background: rgb(255, 145, 0);
+    }
+
+    .input-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+
+    .objective {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .objective button {
+        border: 1px solid #ff9900;
+        background: rgb(255, 136, 0);
+        padding: 11px;
+        border-radius: 8px;
+        cursor: pointer;
+        text-align: left;
+        font-size: 13px;
+        transition: .2s;
+    }
+
+    .objective button:hover {
+        border-color: #ff9900;
+    }
+
+    .objective button.active {
+        background: #eaf4ff;
+        border-color: #ff9900;
+        color: #ff9900;
+        font-weight: 700;
+    }
+
+    .primary {
+        width: 100%;
+        border: none;
+        background: #ff9900;
+        color: rgb(0, 0, 0);
+        padding: 14px;
+        border-radius: 9px;
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    .primary:hover {
+        background: #ffee00;
+    }
+
+    .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .metric {
+        background: rgb(0, 0, 0);
+        border: 1px solid #ff9900;
+        border-radius: 12px;
+        padding: 18px;
+    }
+
+    .metric .label {
+        color: #ff9900;
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+
+    .metric .value {
+        font-size: 24px;
+        font-weight: 800;
+    }
+
+    .metric .change {
+        font-size: 12px;
+        margin-top: 5px;
+        color: #ff9900;
+    }
+
+    .recommendation {
+        background: linear-gradient(135deg, #000000, #ff9900);
+        color: white;
+        border-radius: 14px;
+        padding: 25px;
+        margin-bottom: 20px;
+    }
+
+    .recommendation .tag {
+        font-size: 11px;
+        text-transform: uppercase;
+        opacity: .8;
+        letter-spacing: 1px;
+    }
+
+    .recommendation h2 {
+        margin: 8px 0;
+        font-size: 28px;
+    }
+
+    .recommendation p {
+        opacity: .9;
+        margin-bottom: 18px;
+    }
+
+    .rec-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    .rec-item {
+        background: rgba(255,255,255,.13);
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    .rec-item small {
+        display: block;
+        opacity: .75;
+        font-size: 11px;
+    }
+
+    .rec-item strong {
+        font-size: 17px;
+    }
+
+    .table-card {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+
+    th {
+        text-align: left;
+        padding: 13px;
+        background: #383838;
+        color: #ff9900;
+        font-size: 11px;
+        text-transform: uppercase;
+    }
+
+    td {
+        padding: 14px 13px;
+        border-top: 1px solid #ff9900;
+    }
+
+    tr.best {
+        background: #383838;
+        font-weight: 700;
+    }
+
+    .badge {
+        padding: 5px 8px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .badge.green {
+        background: #000000;
+        color: #1eff00;
+    }
+
+    .badge.red {
+        background: #000000;
+        color: #991b1b;
+    }
+
+    .badge.blue {
+        background: #2e2e2e;
+        color: #ff9900;
+    }
+
+    .chart-card {
+        margin-top: 20px;
+    }
+
+    .bar-chart {
+        height: 240px;
+        display: flex;
+        align-items: end;
+        gap: 20px;
+        padding: 20px 10px 0;
+    }
+
+    .bar-container {
+        flex: 1;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        align-items: center;
+    }
+
+    .bar {
+        width: 55%;
+        min-height: 5px;
+        background: #ffbb00;
+        border-radius: 6px 6px 0 0;
+        transition: height .5s;
+    }
+
+    .bar.best {
+        background: #0d1612;
+    }
+
+    .bar-label {
+        font-size: 11px;
+        color: #ff9900;
+        margin-top: 8px;
+        text-align: center;
+    }
+
+    .bar-value {
+        font-size: 11px;
+        margin-bottom: 5px;
+        font-weight: 700;
+    }
+
+    .info-box {
+        background: #000000;
+        border-radius: 10px;
+        padding: 14px;
+        font-size: 13px;
+        color: #ff9900;
+        line-height: 1.5;
+        margin-top: 15px;
+    }
+
+    @media(max-width: 1000px) {
+        .layout {
+            grid-template-columns: 1fr;
+        }
+
+        .metrics {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media(max-width: 600px) {
+        header {
+            padding: 15px 20px;
+        }
+
+        main {
+            padding: 0 15px;
+        }
+
+        .metrics {
+            grid-template-columns: 1fr;
+        }
+
+        .rec-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Genos<span>
+    <div class="header-info">Simulador inteligente de promoções</div>
+</header>
+
+<main>
+
+    <div class="page-title">
+        <h1>Decisão Comercial</h1>
+        <p>Simule diferentes estratégias antes de colocar uma promoção na loja.</p>
+    </div>
+
+    <div class="layout">
+
+        <!-- PAINEL ESQUERDO -->
+        <aside>
+
+            <div class="card">
+
+                <div class="section">
+                    <h2>1. Produto</h2>
+
+                    <label>Produto</label>
+                    <select id="product">
+                        <option value="coca">Refrigerante 2L</option>
+                        <option value="arroz">Arroz 5kg</option>
+                        <option value="cafe">Café 500g</option>
+                        <option value="detergente">Detergente 500ml</option>
+                    </select>
+                </div>
+
+                <div class="section">
+                    <h2>2. Dados comerciais</h2>
+
+                    <div class="input-row">
+                        <div>
+                            <label>Preço atual</label>
+                            <input id="price" type="number" step="0.01">
+                        </div>
+
+                        <div>
+                            <label>Custo</label>
+                            <input id="cost" type="number" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="input-row">
+                        <div>
+                            <label>Vendas / mês</label>
+                            <input id="sales" type="number">
+                        </div>
+
+                        <div>
+                            <label>Estoque</label>
+                            <input id="stock" type="number">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>3. Objetivo</h2>
+
+                    <div class="objective">
+
+                        <button class="objective-btn active"
+                            data-objective="profit">
+                            💰 Maximizar lucro
+                        </button>
+
+                        <button class="objective-btn"
+                            data-objective="revenue">
+                            📈 Maximizar faturamento
+                        </button>
+
+                        <button class="objective-btn"
+                            data-objective="volume">
+                            📦 Maximizar vendas
+                        </button>
+
+                        <button class="objective-btn"
+                            data-objective="stock">
+                            🏷️ Limpar estoque
+                        </button>
+
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>4. Restrições</h2>
+
+                    <div class="input-row">
+
+                        <div>
+                            <label>Lucro mínimo</label>
+                            <input id="minProfit" type="number" value="0">
+                        </div>
+
+                        <div>
+                            <label>Desconto máximo (%)</label>
+                            <input id="maxDiscount" type="number" value="30">
+                        </div>
+
+                    </div>
+
+                    <div>
+                        <label>Vendas mínimas desejadas</label>
+                        <input id="minSales" type="number" value="0">
+                    </div>
+
+                </div>
+
+                <button class="primary" onclick="simulate()">
+                    ⚡ Simular promoções
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- RESULTADOS -->
+        <section>
+
+            <div class="metrics">
+
+                <div class="metric">
+                    <div class="label">Preço atual</div>
+                    <div class="value" id="currentPrice">R$ 0</div>
+                </div>
+
+                <div class="metric">
+                    <div class="label">Vendas atuais</div>
+                    <div class="value" id="currentSales">0</div>
+                </div>
+
+                <div class="metric">
+                    <div class="label">Margem atual</div>
+                    <div class="value" id="currentMargin">0%</div>
+                </div>
+
+                <div class="metric">
+                    <div class="label">Lucro atual</div>
+                    <div class="value" id="currentProfit">R$ 0</div>
+                </div>
+
+            </div>
+
+            <div class="recommendation">
+
+                <div class="tag">Genos Recomenda</div>
+
+                <h2 id="recommendationTitle">
+                    10% OFF
+                </h2>
+
+                <p id="recommendationText">
+                    Calculando a melhor estratégia...
+                </p>
+
+                <div class="rec-grid">
+
+                    <div class="rec-item">
+                        <small>Vendas estimadas</small>
+                        <strong id="recSales">0</strong>
+                    </div>
+
+                    <div class="rec-item">
+                        <small>Faturamento</small>
+                        <strong id="recRevenue">R$ 0</strong>
+                    </div>
+
+                    <div class="rec-item">
+                        <small>Lucro</small>
+                        <strong id="recProfit">R$ 0</strong>
+                    </div>
+
+                    <div class="rec-item">
+                        <small>Variação do lucro</small>
+                        <strong id="recProfitChange">0%</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card table-card">
+
+                <h2>Comparação de estratégias</h2>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Estratégia</th>
+                            <th>Preço</th>
+                            <th>Vendas</th>
+                            <th>Faturamento</th>
+                            <th>Lucro</th>
+                            <th>Resultado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resultsTable"></tbody>
+
+                </table>
+
+                <div class="info-box" id="explanation">
+                    Configure os parâmetros e clique em "Simular promoções".
+                </div>
+
+            </div>
+
+            <div class="card chart-card">
+
+                <h2>Lucro estimado por estratégia</h2>
+
+                <div class="bar-chart" id="chart"></div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<script>
+
+const products = {
+
+    coca: {
+        name: "Refrigerante 2L",
+        price: 10,
+        cost: 6,
+        sales: 1000,
+        stock: 1500,
+        elasticity: 1.7
+    },
+
+    arroz: {
+        name: "Arroz 5kg",
+        price: 28,
+        cost: 19,
+        sales: 700,
+        stock: 1200,
+        elasticity: 1.25
+    },
+
+    cafe: {
+        name: "Café 500g",
+        price: 18,
+        cost: 11,
+        sales: 850,
+        stock: 1300,
+        elasticity: 1.45
+    },
+
+    detergente: {
+        name: "Detergente 500ml",
+        price: 3.5,
+        cost: 2,
+        sales: 1800,
+        stock: 3000,
+        elasticity: 1.8
+    }
+
+};
+
+let objective = "profit";
+
+
+document.querySelectorAll(".objective-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".objective-btn")
+            .forEach(b => b.classList.remove("active"));
+
+        button.classList.add("active");
+
+        objective = button.dataset.objective;
+
+        simulate();
+
+    });
+
+});
+
+
+document.getElementById("product").addEventListener("change", loadProduct);
+
+
+function loadProduct() {
+
+    const p = products[document.getElementById("product").value];
+
+    document.getElementById("price").value = p.price;
+    document.getElementById("cost").value = p.cost;
+    document.getElementById("sales").value = p.sales;
+    document.getElementById("stock").value = p.stock;
+
+    simulate();
+}
+
+
+function money(value) {
+
+    return value.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
+
+}
+
+
+function percent(value) {
+
+    return value.toFixed(1) + "%";
+
+}
+
+
+function simulate() {
+
+    const price = parseFloat(document.getElementById("price").value);
+    const cost = parseFloat(document.getElementById("cost").value);
+    const baseSales = parseInt(document.getElementById("sales").value);
+    const stock = parseInt(document.getElementById("stock").value);
+
+    const minProfit =
+        parseFloat(document.getElementById("minProfit").value) || 0;
+
+    const maxDiscount =
+        parseFloat(document.getElementById("maxDiscount").value) || 100;
+
+    const minSales =
+        parseInt(document.getElementById("minSales").value) || 0;
+
+    const productKey =
+        document.getElementById("product").value;
+
+    const elasticity =
+        products[productKey].elasticity;
+
+
+    // Atualização dos indicadores atuais
+
+    const currentProfit =
+        (price - cost) * baseSales;
+
+    const currentMargin =
+        ((price - cost) / price) * 100;
+
+    document.getElementById("currentPrice").innerText =
+        money(price);
+
+    document.getElementById("currentSales").innerText =
+        baseSales.toLocaleString("pt-BR");
+
+    document.getElementById("currentMargin").innerText =
+        percent(currentMargin);
+
+    document.getElementById("currentProfit").innerText =
+        money(currentProfit);
+
+
+    /*
+        Estratégias simuladas.
+
+        O "boost" representa o aumento estimado
+        da demanda causado pela promoção.
+
+        Em um produto real, esses valores poderiam
+        vir de dados históricos.
+    */
+
+    const strategies = [
+
+        {
+            name: "Sem promoção",
+            discount: 0,
+            boost: 0
+        },
+
+        {
+            name: "10% OFF",
+            discount: 10,
+            boost: 0.10
+        },
+
+        {
+            name: "15% OFF",
+            discount: 15,
+            boost: 0.18
+        },
+
+        {
+            name: "20% OFF",
+            discount: 20,
+            boost: 0.30
+        },
+
+        {
+            name: "25% OFF",
+            discount: 25,
+            boost: 0.42
+        },
+
+        {
+            name: "30% OFF",
+            discount: 30,
+            boost: 0.58
+        },
+
+        {
+            name: "Leve 3, pague 2",
+            discount: 33.3,
+            boost: 0.70
+        }
+
+    ];
+
+
+    let results = [];
+
+
+    strategies.forEach(strategy => {
+
+        if (strategy.discount > maxDiscount)
+            return;
+
+
+        const promotionalPrice =
+            price * (1 - strategy.discount / 100);
+
+
+        /*
+            Elasticidade:
+
+            quanto maior o desconto,
+            maior o crescimento estimado
+            da demanda.
+        */
+
+        const demandMultiplier =
+            1 + (strategy.boost * elasticity);
+
+
+        let estimatedSales =
+            Math.round(baseSales * demandMultiplier);
+
+
+        // Não pode vender mais que o estoque disponível
+        estimatedSales =
+            Math.min(estimatedSales, stock);
+
+
+        const revenue =
+            promotionalPrice * estimatedSales;
+
+
+        const profit =
+            (promotionalPrice - cost) * estimatedSales;
+
+
+        const margin =
+            promotionalPrice > 0
+                ? ((promotionalPrice - cost) / promotionalPrice) * 100
+                : 0;
+
+
+        const meetsConstraints =
+            profit >= minProfit &&
+            estimatedSales >= minSales;
+
+
+        results.push({
+
+            ...strategy,
+
+            promotionalPrice,
+            estimatedSales,
+            revenue,
+            profit,
+            margin,
+            meetsConstraints
+
+        });
+
+    });
+
+
+    /*
+        Seleção da melhor estratégia
+        de acordo com o objetivo.
+    */
+
+    let validResults =
+        results.filter(r => r.meetsConstraints);
+
+
+    if (validResults.length === 0) {
+
+        validResults = results;
+
+    }
+
+
+    let best;
+
+
+    if (objective === "profit") {
+
+        best = validResults.reduce(
+            (a, b) => a.profit > b.profit ? a : b
+        );
+
+    }
+
+    else if (objective === "revenue") {
+
+        best = validResults.reduce(
+            (a, b) => a.revenue > b.revenue ? a : b
+        );
+
+    }
+
+    else if (objective === "volume") {
+
+        best = validResults.reduce(
+            (a, b) =>
+                a.estimatedSales > b.estimatedSales ? a : b
+        );
+
+    }
+
+    else if (objective === "stock") {
+
+        best = validResults.reduce(
+            (a, b) =>
+                a.estimatedSales > b.estimatedSales ? a : b
+        );
+
+    }
+
+
+    updateRecommendation(
+        best,
+        currentProfit,
+        currentSales
+    );
+
+    updateTable(
+        results,
+        best,
+        currentProfit
+    );
+
+    updateChart(
+        results,
+        best
+    );
+
+}
+
+
+function updateRecommendation(
+    best,
+    currentProfit,
+    currentSales
+) {
+
+    const profitChange =
+        currentProfit > 0
+            ? ((best.profit - currentProfit) /
+                currentProfit) * 100
+            : 0;
+
+
+    document.getElementById("recommendationTitle")
+        .innerText = best.name;
+
+
+    let objectiveText = {
+
+        profit:
+            "é a estratégia que maximiza o lucro dentro das restrições escolhidas.",
+
+        revenue:
+            "é a estratégia que maximiza o faturamento dentro das restrições escolhidas.",
+
+        volume:
+            "é a estratégia que gera o maior volume estimado de vendas.",
+
+        stock:
+            "é a estratégia que gera o maior giro de estoque."
+
+    }[objective];
+
+
+    document.getElementById("recommendationText")
+        .innerText =
+        `${best.name} ${objectiveText}`;
+
+
+    document.getElementById("recSales")
+        .innerText =
+        best.estimatedSales.toLocaleString("pt-BR");
+
+
+    document.getElementById("recRevenue")
+        .innerText =
+        money(best.revenue);
+
+
+    document.getElementById("recProfit")
+        .innerText =
+        money(best.profit);
+
+
+    document.getElementById("recProfitChange")
+        .innerText =
+        (profitChange >= 0 ? "+" : "") +
+        profitChange.toFixed(1) + "%";
+
+}
+
+
+function updateTable(
+    results,
+    best,
+    currentProfit
+) {
+
+    const tbody =
+        document.getElementById("resultsTable");
+
+
+    tbody.innerHTML = "";
+
+
+    results.forEach(result => {
+
+        const tr =
+            document.createElement("tr");
+
+
+        if (result.name === best.name) {
+
+            tr.classList.add("best");
+
+        }
+
+
+        let status;
+
+
+        if (!result.meetsConstraints) {
+
+            status =
+                `<span class="badge red">Fora da meta</span>`;
+
+        }
+
+        else if (result.name === best.name) {
+
+            status =
+                `<span class="badge green">Recomendado</span>`;
+
+        }
+
+        else {
+
+            status =
+                `<span class="badge blue">Viável</span>`;
+
+        }
+
+
+        tr.innerHTML = `
+
+            <td>${result.name}</td>
+
+            <td>
+                ${money(result.promotionalPrice)}
+            </td>
+
+            <td>
+                ${result.estimatedSales.toLocaleString("pt-BR")}
+            </td>
+
+            <td>
+                ${money(result.revenue)}
+            </td>
+
+            <td>
+                ${money(result.profit)}
+            </td>
+
+            <td>
+                ${status}
+            </td>
+
+        `;
+
+
+        tbody.appendChild(tr);
+
+    });
+
+
+    const objectiveLabels = {
+
+        profit: "maximizar o lucro",
+        revenue: "maximizar o faturamento",
+        volume: "maximizar o volume de vendas",
+        stock: "acelerar o giro do estoque"
+
+    };
+
+
+    document.getElementById("explanation")
+        .innerHTML = `
+
+        <strong>Como o sistema decidiu:</strong><br>
+
+        O objetivo selecionado foi
+        <strong>${objectiveLabels[objective]}</strong>.
+
+        O sistema simulou todas as estratégias
+        permitidas e eliminou aquelas que não
+        atendem às restrições definidas.
+
+        A estratégia destacada em verde apresenta
+        o melhor resultado para o objetivo escolhido.
+
+    `;
+
+}
+
+
+function updateChart(results, best) {
+
+    const chart =
+        document.getElementById("chart");
+
+
+    chart.innerHTML = "";
+
+
+    const maxProfit =
+        Math.max(...results.map(r => r.profit));
+
+
+    results.forEach(result => {
+
+        const container =
+            document.createElement("div");
+
+        container.className =
+            "bar-container";
+
+
+        const value =
+            document.createElement("div");
+
+        value.className =
+            "bar-value";
+
+        value.innerText =
+            money(result.profit);
+
+
+        const bar =
+            document.createElement("div");
+
+        bar.className =
+            "bar";
+
+
+        if (result.name === best.name) {
+
+            bar.classList.add("best");
+
+        }
+
+
+        const height =
+            Math.max(
+                5,
+                (result.profit / maxProfit) * 170
+            );
+
+
+        bar.style.height =
+            height + "px";
+
+
+        const label =
+            document.createElement("div");
+
+        label.className =
+            "bar-label";
+
+        label.innerText =
+            result.name;
+
+
+        container.appendChild(value);
+        container.appendChild(bar);
+        container.appendChild(label);
+
+
+        chart.appendChild(container);
+
+    });
+
+}
+
+
+// Inicialização
+loadProduct();
+
+</script>
+
+</body>
+</html>
